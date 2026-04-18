@@ -1,0 +1,108 @@
+
+<html>
+<head>
+    <title>Cybersecurity Awareness</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #cybersecurity-tips {
+            border: 1px solid #ccc;
+            padding: 15px;
+            background-color: #f9f9f9;
+            margin-bottom: 20px;
+        }
+        #cybersecurity-tips ul {
+            list-style-type: square;
+        }
+        .alert {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #f5c6cb;
+            margin-top: 10px;
+        }
+        .warning {
+            color: #e53e3e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cybersecurity Awareness</h1>
+
+    <div id="cybersecurity-tips">
+        <h2>💡 Cybersecurity Tips</h2>
+        <ul>
+            <li><b>use:</b> Always make sure the website uses HTTPS for secure communication.</li>
+            <li><b>Sanitize Input:</b> Ensure that any user input is validated and sanitized to prevent XSS attacks.</li>
+            <li><b>Beware of Phishing:</b> Be cautious of clicking on suspicious links or downloading unknown attachments.</li>
+            <li><b>Use Strong Passwords:</b> Always use unique, strong passwords for your online accounts.</li> 
+<img src="https://as2.ftcdn.net/v2/jpg/06/22/33/51/1000_F_622335155_t1SnyWoAkoi9C8zlId5tzufGFcmnWe6q.jpg" width="300" height="300">
+
+        </ul>
+    </div>
+
+    <div id="user-input-section">
+        <label for="user-name">Enter your name:</label>
+        <input type="text" id="user-name" name="user-name" placeholder="Enter name" />
+        <button onclick="processUserInput()">Submit</button>
+        <p id="output"></p>
+    </div>
+
+    <div id="link-warning">
+        <p>⚠️ Be careful when clicking on external links. Make sure they are from trusted sources.</p>
+    </div>
+
+    <div id="cookie-warning">
+        <p>⚠️ This website may use cookies. Ensure cookies are set with the 'Secure' and 'SameSite' attributes to prevent security risks.</p>
+    </div>
+
+    
+    </div>
+
+    <script>
+        
+        
+
+        // Input sanitization function to prevent XSS
+        function sanitizeInput(input) {
+            return input.replace(/[<>&'"]/g, function (char) {
+                return '&#' + char.charCodeAt(0) + ';'; // Encode dangerous characters
+            });
+        }
+
+        // Function to process the user's input safely
+        function processUserInput() {
+            const userInput = document.getElementById('user-name').value;
+            if (userInput) {
+                const sanitizedInput = sanitizeInput(userInput);
+                document.getElementById('output').innerHTML = "Hello, " + sanitizedInput + "!";
+            } else {
+                alert("Please enter your name.");
+            }
+        }
+
+        // Warn about external links (here we just log the event for demonstration)
+        const links = document.getElementsByTagName('a');
+        for (let link of links) {
+            if (link.hostname !== window.location.hostname) {
+                link.addEventListener('click', function (e) {
+                    const confirmLeave = confirm("You are about to leave this site. Are you sure this link is safe?");
+                    if (!confirmLeave) {
+                        e.preventDefault();
+                    }
+                });
+            }
+        }
+
+        // Cookie security reminder
+        const cookies = document.cookie;
+        if (cookies.includes('session_id')) {
+            alert("⚠️ WARNING: Your session cookies may be exposed if not set with the 'Secure' and 'SameSite' flags.");
+        }
+    </script>
+</body>
+</html>

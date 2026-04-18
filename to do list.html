@@ -1,0 +1,148 @@
+<html>
+<head>
+    <title>To-Do List</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+#taskInput {
+    width: 80%;
+    padding: 8px;
+    margin-right: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+#addTaskBtn {
+    padding: 8px 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#addTaskBtn:hover {
+    background-color: #45a049;
+}
+
+ul {
+    margin-top: 20px;
+    list-style-type: none;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #f1f1f1;
+    border-radius: 4px;
+}
+
+li button {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+li button:hover {
+    background-color: #e53935;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>To-Do List</h1>
+
+        <input type="text" id="taskInput" placeholder="Enter your task here">
+        <button id="addTaskBtn">Add Task</button>
+
+        <ul id="taskList">
+            <!-- Tasks will appear here -->
+        </ul>
+    </div>
+    <script>
+// Select DOM elements
+const taskInput = document.getElementById("taskInput");
+const addTaskBtn = document.getElementById("addTaskBtn");
+const taskList = document.getElementById("taskList");
+
+// Function to add a task
+function addTask() {
+    const taskValue = taskInput.value.trim();
+
+    // Check if the input is empty
+    if (taskValue === "") {
+        alert("Please enter a task.");
+        return;
+    }
+
+    // Create a new list item
+    const li = document.createElement("li");
+
+    // Create the task text node
+    const taskText = document.createTextNode(taskValue);
+    
+    // Create the remove button
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "Delete";
+    
+    // Add the task text and button to the list item
+    li.appendChild(taskText);
+    li.appendChild(removeBtn);
+
+    // Append the new task item to the task list
+    taskList.appendChild(li);
+
+    // Clear the input field
+    taskInput.value = "";
+
+    // Add event listener to the remove button
+    removeBtn.addEventListener("click", function() {
+        taskList.removeChild(li);
+    });
+}
+
+// Add event listener to the "Add Task" button
+addTaskBtn.addEventListener("click", addTask);
+
+// Optional: Allow pressing "Enter" to add the task
+taskInput.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        addTask();
+    }
+});
+    </script>
+</body>
+</html>
